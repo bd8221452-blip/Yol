@@ -1,11 +1,11 @@
 
-
 name: YOL Android APK
 
-on:
+'on':
   workflow_dispatch:
   push:
-    branches: [ "ana" ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -29,13 +29,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: ZIP dosyasını aç
+      - name: ZIP dosyasini ac
         run: unzip -q YOL_Navigasyon_Android_Kaynak.zip -d source
 
-      - name: APK oluştur
+      - name: APK olustur
         run: gradle -p source/YOL-Navigasyon assembleDebug
 
-      - name: APK dosyasını kaydet
+      - name: APK dosyasini kaydet
         uses: actions/upload-artifact@v4
         with:
           name: YOL-Android-APK
